@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini TikTok - MonNom</title>
+<style>
+body { margin:0; font-family:Arial; background:black; color:white; overflow:hidden; }
+#videoContainer { width:100vw; height:100vh; position:relative; display:flex; justify-content:center; align-items:center; }
+video { width:100%; height:100%; object-fit:cover; }
+.info { position:absolute; top:10px; left:10px; font-size:20px; font-weight:bold; }
+.controls { position:absolute; right:10px; bottom:50px; text-align:center; }
+button { display:block; margin:5px 0; padding:12px; border:none; border-radius:50%; background:#ff004f; color:white; font-weight:bold; font-size:16px; cursor:pointer; }
+#nextBtn, #prevBtn { position:absolute; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.3); font-size:30px; width:60px; height:60px; }
+#nextBtn { bottom:120px; }
+#prevBtn { top:50px; }
+</style>
+</head>
+<body>
+
+<div id="videoContainer">
+  <h2 class="info">MonNom</h2>
+  <video id="videoPlayer" src="https://www.w3schools.com/html/mov_bbb.mp4" autoplay loop muted></video>
+
+  <button class="controls" onclick="like()">❤️</button>
+  <button class="controls" onclick="comment()">💬</button>
+
+  <button id="nextBtn" onclick="nextVideo()">⬇</button>
+  <button id="prevBtn" onclick="prevVideo()">⬆</button>
+</div>
+
+<script>
+const videos = [
+  "https://www.w3schools.com/html/mov_bbb.mp4",
+  "https://www.w3schools.com/html/movie.mp4",
+  "https://www.w3schools.com/html/mov_bbb.mp4"
+];
+
+let currentIndex = 0;
+const player = document.getElementById("videoPlayer");
+
+// Changer de vidéo automatiquement toutes les 7 secondes
+setInterval(()=>{ nextVideo(); }, 7000);
+
+// Fonction like
+function like(){ alert("Tu as aimé cette vidéo !"); }
+
+// Fonction commentaire
+function comment(){ 
+  const text = prompt("Écrire un commentaire :"); 
+  if(text) alert("vrai Commentaire simulé : " + text);
+}
+
+// Passer à la vidéo suivante
+function nextVideo(){
+  currentIndex = (currentIndex + 1) % videos.length;
+  player.src = videos[currentIndex];
+  player.play();
+}
+
+// Revenir à la vidéo précédente
+function prevVideo(){
+  currentIndex = (currentIndex - 1 + videos.length) % videos.length;
+  player.src = videos[currentIndex];
+  player.play();
+}
+</script>
+
+</body>
+</html>
